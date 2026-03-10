@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode 苏格拉底陪练</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="title-block">
+          <div class="eyebrow">LeetCode Coach</div>
+          <h1>苏格拉底刷题陪练</h1>
+          <p class="subtitle">输入“求助”之后，才会直接讲解或给代码。</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="problem-pill" class="problem-pill">未设置题目</div>
+          <div id="status-pill" class="status-pill">未配置</div>
+          <button id="open-settings" class="ghost-button" type="button">换题 / 配置</button>
+          <button id="restart-chat" class="ghost-button" type="button">重新开始</button>
+        </div>
+      </header>
+
+      <main class="chat-layout">
+        <section class="problem-panel">
+          <div class="problem-header">
+            <div class="problem-eyebrow">当前题目</div>
+            <div id="problem-meta" class="problem-meta">未加载</div>
+          </div>
+          <h3 id="problem-title" class="problem-title">未设置题目</h3>
+          <div id="problem-content" class="problem-content">
+            填好 Access Key 和题号后，这里会单独显示完整题面，做题过程中可以随时回看。
+          </div>
+        </section>
+
+        <section id="message-list" class="message-list" aria-live="polite"></section>
+
+        <form id="composer-form" class="composer-form">
+          <label class="composer-label" for="user-input">继续思考</label>
+          <textarea
+            id="user-input"
+            name="userInput"
+            rows="3"
+            placeholder="把你的思路、疑问、复杂度分析或者卡住的点发给它"
+          ></textarea>
+          <div class="composer-actions">
+            <div class="composer-tip">它会优先提问引导你，而不是直接给答案。</div>
+            <button id="send-button" class="primary-button" type="submit">发送</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <div id="settings-overlay" class="settings-overlay">
+      <div class="settings-card">
+        <div class="panel-badge">Vertical Agent</div>
+        <h2>先填题号，再开始</h2>
+        <p class="panel-copy">
+          这是固定的 LeetCode 苏格拉底导师。你只需要填 Access Key 和题号、标题或链接，保存后它会自己找题并自动开场。
+        </p>
+
+        <form id="settings-form" class="settings-form">
+          <label class="field">
+            <span>DeepSeek Access Key</span>
+            <div class="inline-input">
+              <input
+                id="api-key"
+                name="apiKey"
+                type="password"
+                placeholder="sk-..."
+                autocomplete="off"
+                required
+              />
+              <button id="toggle-key" type="button" class="ghost-button">显示</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>题号 / 标题 / 链接</span>
+            <input
+              id="problem-query"
+              name="problemQuery"
+              type="text"
+              placeholder="例如：135 或 Candy 或 https://leetcode.com/problems/candy/"
+              required
+            />
+          </label>
+
+          <div class="hint-card">
+            <div class="hint-title">内置规则</div>
+            <div class="hint-copy">
+              它会用苏格拉底式提问法带你做题；除非你主动输入“求助”，否则不会直接给代码或完整解法。
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">开始这道题</button>
+            <button id="close-settings" class="ghost-button" type="button">取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="message-role"></div>
+        <div class="message-content"></div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
